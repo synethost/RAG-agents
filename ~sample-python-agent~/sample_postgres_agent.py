@@ -119,7 +119,7 @@ async def sample_postgres_agent(
         # Convert conversation history to format expected by agent
         messages = []
         for msg in conversation_history:
-            msg_data = msg["message"]
+            msg_data = json.loads(msg["message"])
             msg_type = msg_data["type"]
             msg_content = msg_data["content"]
             msg = {"role": msg_type, "content": msg_content}
